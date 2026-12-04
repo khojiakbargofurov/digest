@@ -1,0 +1,19 @@
+name: Kunlik digest
+on:
+  schedule:
+    - cron: "0 3 * * *"   # 03:00 UTC = 08:00 Toshkent (GitHub 5-30 daqiqa kechikishi mumkin)
+  workflow_dispatch: {}    # qo'lda ishga tushirish tugmasi
+jobs:
+  digest:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install httpx
+      - run: python digest_free.py
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          OWNER_ID: ${{ secrets.OWNER_ID }}
