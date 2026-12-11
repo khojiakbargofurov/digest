@@ -11,6 +11,12 @@ import time
 
 import httpx
 
+_missing = [k for k in ("GEMINI_API_KEY", "TELEGRAM_BOT_TOKEN", "OWNER_ID")
+            if not os.environ.get(k)]
+if _missing:
+    sys.exit("Secret topilmadi yoki bo'sh: " + ", ".join(_missing)
+             + " (Settings > Secrets and variables > Actions)")
+
 GEMINI_KEY = os.environ["GEMINI_API_KEY"]
 MODEL = os.getenv("GEMINI_MODEL", "gemini-2.5-flash")
 TG_TOKEN = os.environ["TELEGRAM_BOT_TOKEN"]
@@ -139,6 +145,7 @@ if __name__ == "__main__":
     try:
         main()
     except Exception as e:
+        print("Xatolik:", repr(e), file=sys.stderr)
         try:
             tg(f"❌ Xatolik: {e}")
         finally:
